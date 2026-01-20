@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* --- THEME PALETTE --- */
+  /* User defined teal palette for UI elements */
+  --color-1: #B2EDDF;
+  --color-2: #79CFBD;
+  --color-3: #479E8D;
+  --color-4: #368E7E;
+  --color-5: #076F60;
+  --color-6: #005144;
+
+  /* --- Background Specifics --- */
+  /* The requested #B4FEE8 for background atmosphere */
+  --bg-accent: #B4FEE8; 
+  
+  /* --- Derived Variables --- */
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-bg-light: rgba(255, 255, 255, 0.85); /* Whiter glass */
+  --glass-bg-dark: rgba(17, 24, 39, 0.85);
+  
+  /* Shadows & Glows */
+  --marble-shadow: 0 8px 32px 0 rgba(0, 81, 68, 0.1);
+  --primary-glow: rgba(180, 254, 232, 0.6); /* Matching #B4FEE8 */
+  --secondary-glow: rgba(121, 207, 189, 0.3); /* Matching --color-2 */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-attachment: fixed;
+  
+  /* The "White & #B4FEE8" Background Design */
+  background-color: #ffffff;
+  background-image: 
+    radial-gradient(at 0% 0%, var(--primary-glow) 0px, transparent 60%),
+    radial-gradient(at 100% 0%, var(--primary-glow) 0px, transparent 60%),
+    radial-gradient(at 100% 100%, var(--secondary-glow) 0px, transparent 60%),
+    radial-gradient(at 0% 100%, var(--bg-accent) 0px, transparent 50%);
+}
+
+/* --- 1. Custom Scrollbars --- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-2);
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-5);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-3);
+}
+
+/* --- 2. Marble / Glassmorphism Utilities --- */
+.glass-panel {
+  background: var(--glass-bg-light);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--marble-shadow);
+}
+
+.dark .glass-panel {
+  background: var(--glass-bg-dark);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* --- 3. Animation Polish --- */
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.98) translateY(5px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeInScale 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+tr {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+tr:hover td {
+  position: relative;
+  z-index: 10;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* --- 4. Professional Inputs --- */
+input, select, textarea {
+  transition: all 0.2s ease;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--primary-glow);
+  border-color: var(--color-3);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* --- 5. Global Theme Overrides --- */
+/* Forces Tailwind classes to use the CSS variable palette */
+.text-primary { color: var(--color-6) !important; }
+.bg-primary { background-color: var(--color-6) !important; }
+.border-primary { border-color: var(--color-6) !important; }
+
+.text-secondary { color: var(--color-4) !important; }
+.bg-secondary { background-color: var(--color-4) !important; }
+
+/* Adjustments for transparent/opacity classes */
+.bg-primary\/5 { background-color: rgba(0, 81, 68, 0.05) !important; }
+.bg-primary\/10 { background-color: rgba(0, 81, 68, 0.10) !important; }
+
+/* Dark mode text overrides for better contrast on dark backgrounds */
+.dark .text-primary { color: var(--color-1) !important; }

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Irrigation Department VMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Mukta:wght@700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans:wght@400;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+      .material-symbols-outlined.filled {
+        font-variation-settings:
+        'FILL' 1,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+    </style>
+    <style>
+    /* --- Root Variables for the component --- */
+    .glitch-form-wrapper {
+      --bg-color: #0d0d0d;
+      --primary-color: #00f2ea;
+      --secondary-color: #a855f7;
+      --text-color: #e5e5e5;
+      --font-family: "Fira Code", Consolas, "Courier New", Courier, monospace;
+      --glitch-anim-duration: 0.5s;
+    }
+
+    .glitch-form-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: var(--font-family);
+      background-color: #050505;
+      min-height: 100vh;
+    }
+
+    /* --- Card Structure --- */
+    .glitch-card {
+      background-color: var(--bg-color);
+      width: 100%;
+      max-width: 380px;
+      border: 1px solid rgba(0, 242, 234, 0.2);
+      box-shadow:
+        0 0 20px rgba(0, 242, 234, 0.1),
+        inset 0 0 10px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      margin: 1rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(0, 0, 0, 0.3);
+      padding: 0.5em 1em;
+      border-bottom: 1px solid rgba(0, 242, 234, 0.2);
+    }
+
+    .card-title {
+      color: var(--primary-color);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+    }
+
+    .card-title .material-symbols-outlined {
+        font-size: 1.2rem;
+    }
+
+    .card-dots span {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #333;
+      margin-left: 5px;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    /* --- Form Elements --- */
+    .form-group {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      position: absolute;
+      top: 0.75em;
+      left: 0;
+      font-size: 1rem;
+      color: var(--primary-color);
+      opacity: 0.6;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid rgba(0, 242, 234, 0.3);
+      padding: 0.75em 0;
+      font-size: 1rem;
+      color: var(--text-color);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+    
+    .form-group input:disabled {
+        color: #555;
+        border-bottom-color: #444;
+    }
+
+
+    .form-group input:focus {
+      border-color: var(--primary-color);
+    }
+
+    .form-group input:focus + .form-label,
+    .form-group input:not(:placeholder-shown) + .form-label {
+      top: -1.2em;
+      font-size: 0.8rem;
+      opacity: 1;
+    }
+
+    .form-group input:focus + .form-label::before,
+    .form-group input:focus + .form-label::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-color);
+    }
+
+    .form-group input:focus + .form-label::before {
+      color: var(--secondary-color);
+      animation: glitch-anim var(--glitch-anim-duration)
+        cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
+
+    .form-group input:focus + .form-label::after {
+      color: var(--primary-color);
+      animation: glitch-anim var(--glitch-anim-duration)
+        cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both;
+    }
+
+    /* --- Button Styling --- */
+    .submit-btn {
+      width: 100%;
+      padding: 0.8em;
+      margin-top: 1rem;
+      background-color: transparent;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s;
+      overflow: hidden;
+      min-height: 50px;
+    }
+
+    .submit-btn:hover,
+    .submit-btn:focus {
+      background-color: var(--primary-color);
+      color: var(--bg-color);
+      box-shadow: 0 0 25px var(--primary-color);
+      outline: none;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* --- Glitch Effect for Button --- */
+    .submit-btn .btn-text {
+      position: relative;
+      z-index: 1;
+      transition: opacity 0.2s ease;
+    }
+
+    .submit-btn:hover .btn-text {
+      opacity: 0;
+    }
+
+    .submit-btn::before,
+    .submit-btn::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      background-color: var(--primary-color);
+      transition: opacity 0.2s ease;
+    }
+
+    .submit-btn:hover::before,
+    .submit-btn:focus::before {
+      opacity: 1;
+      color: var(--secondary-color);
+      animation: glitch-anim var(--glitch-anim-duration)
+        cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
+
+    .submit-btn:hover::after,
+    .submit-btn:focus::after {
+      opacity: 1;
+      color: var(--bg-color);
+      animation: glitch-anim var(--glitch-anim-duration)
+        cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both;
+    }
+    
+    /* --- Custom Additions --- */
+    .glitch-demo-info {
+      padding: 0.8rem;
+      margin-bottom: 1.5rem;
+      border: 1px dashed rgba(0, 242, 234, 0.3);
+      background-color: rgba(0, 242, 234, 0.05);
+      color: #a0a0a0;
+      font-size: 0.8rem;
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+    .glitch-demo-info p { margin: 0.2em 0; }
+    .glitch-demo-info strong {
+      color: var(--primary-color);
+      opacity: 0.8;
+    }
+    .glitch-error {
+      color: #ff5555;
+      text-align: center;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      animation: flicker 1.5s infinite alternate;
+    }
+
+    .glitch-spinner {
+      width: 1.5em;
+      height: 1.5em;
+      border: 2px solid rgba(0, 242, 234, 0.3);
+      border-top-color: var(--primary-color);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    .submit-btn:disabled {
+      cursor: not-allowed;
+      border-color: #555;
+      background-color: #222;
+      color: #555;
+      box-shadow: none;
+    }
+    .submit-btn:disabled:hover, .submit-btn:disabled:focus {
+        background-color: #222;
+        color: #555;
+    }
+    .submit-btn:disabled .btn-text,
+    .submit-btn:disabled:hover .btn-text, 
+    .submit-btn:disabled:hover::before, 
+    .submit-btn:disabled:hover::after {
+        opacity: 1;
+        animation: none;
+    }
+
+    @keyframes glitch-anim {
+      0% { transform: translate(0); clip-path: inset(0 0 0 0); }
+      20% { transform: translate(-5px, 3px); clip-path: inset(50% 0 20% 0); }
+      40% { transform: translate(3px, -2px); clip-path: inset(20% 0 60% 0); }
+      60% { transform: translate(-4px, 2px); clip-path: inset(80% 0 5% 0); }
+      80% { transform: translate(4px, -3px); clip-path: inset(30% 0 45% 0); }
+      100% { transform: translate(0); clip-path: inset(0 0 0 0); }
+    }
+    @keyframes flicker {
+      from { opacity: 1; } to { opacity: 0.7; }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .form-group input:focus + .form-label::before,
+      .form-group input:focus + .form-label::after,
+      .submit-btn:hover::before,
+      .submit-btn:focus::before,
+      .submit-btn:hover::after,
+      .submit-btn:focus::after,
+      .glitch-error,
+      .glitch-spinner {
+        animation: none;
+      }
+
+      .submit-btn:hover .btn-text {
+        opacity: 1;
+      }
+    }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#004C97',
+                        secondary: '#FF9F1C',
+                        success: '#0B6E4F',
+                        error: '#B00020',
+                        info: '#005F99',
+                        'neutral-50': '#F5F7FA',
+                        'neutral-100': '#EBEFF4',
+                        'neutral-200': '#D6DEE8',
+                        'neutral-300': '#BCC8D8',
+                        'neutral-400': '#A1B1C7',
+                        'neutral-500': '#879AB5',
+                        'neutral-600': '#6D82A2',
+                        'neutral-700': '#536A8E',
+                        'neutral-800': '#3A517A',
+                        'neutral-900': '#213865',
+                        'neutral-950': '#112143'
+                    },
+                    fontFamily: {
+                        heading: ['Mukta', 'sans-serif'],
+                        body: ['Noto Sans', 'Noto Sans Devanagari', 'sans-serif'],
+                        mono: ['Roboto Mono', 'monospace'],
+                    },
+                },
+            },
+        };
+    </script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@fluentui/react-components": "https://esm.sh/@fluentui/react-components@9",
+    "@fluentui/react-icons": "https://esm.sh/@fluentui/react-icons@2",
+    "echarts": "https://esm.sh/echarts@5"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 font-body antialiased">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
